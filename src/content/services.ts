@@ -54,8 +54,8 @@ export const services: Service[] = [
     number: "03",
     name: "Audio Equipment Sales",
     short: "Genuine, authorised audio and AV products.",
-    image: "showroom",
-    alt: "Speakers of different sizes displayed on a low platform under individual spotlights",
+    image: "prod-bookshelf",
+    alt: "A pair of wood-finish bookshelf speakers, front view",
     intro:
       "We supply genuine, authorised audio and AV products, recommended for how well they suit your room and system rather than what is easiest to sell.",
     includes: [

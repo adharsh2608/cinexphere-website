@@ -46,7 +46,7 @@ export default function About() {
 
       <section className="border-y border-charcoal" aria-label="Commitment">
         <div className="grid lg:grid-cols-2">
-          <div className="zoom-wrap relative min-h-[420px]"><Img name="meter" alt="An amplifier's warm-lit level meters" sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full object-cover" /></div>
+          <div className="zoom-wrap relative min-h-[420px]"><Img name="prod-bookshelf-cabinet" alt="Two wood-finish speaker cabinets side by side, showing the grain of the veneer" sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full object-cover" /></div>
           <div className="flex items-center px-[clamp(20px,5vw,64px)] py-20 lg:py-32">
             <figure className="max-w-xl" data-reveal>
               <figcaption className="t-label text-silver">Our commitment</figcaption>

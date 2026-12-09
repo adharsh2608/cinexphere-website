@@ -74,7 +74,7 @@ export default function Home() {
       <section id="about" className="section-y" aria-labelledby="intro-title">
         <div className="container-cx grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="zoom-wrap relative aspect-[4/5] lg:col-span-6 lg:aspect-[4/5]" data-reveal="fade">
-            <Img name="intro" alt="A lounge chair facing a pair of floor-standing speakers in a listening room" sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+            <Img name="prod-bookshelf-single" alt="A wood-finish bookshelf speaker with its two drive units, photographed against a soft green backdrop" sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
             <SectionHeading id="intro-title" label="About Cinexphere" index={1} title="BUILT AROUND THE WAY YOU LISTEN." />
@@ -141,7 +141,7 @@ export default function Home() {
             <div className="lg:sticky lg:top-32">
               <SectionHeading id="why-title" label="Why Cinexphere" index={4} title="WHY CHOOSE CINEXPHERE?" intro="We speak and act like a trusted audio expert: knowledgeable, calm and honest, never pushy." />
               <div className="zoom-wrap relative mt-12 aspect-[4/5]" data-reveal="fade">
-                <Img name="detail" alt="Close view of a walnut floor-standing speaker's tweeter and drive units" sizes="(min-width:1024px) 40vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+                <Img name="prod-bookshelf-angle" alt="A pair of wood-finish bookshelf speakers seen from a three-quarter angle" sizes="(min-width:1024px) 40vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
               </div>
             </div>
           </div>
