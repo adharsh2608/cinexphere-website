@@ -5,7 +5,8 @@ import AppLink from "@/components/AppLink";
 import ProductCard from "@/components/ProductCard";
 import PlaceholderNote from "@/components/PlaceholderNote";
 import CTASection from "@/components/CTASection";
-import { products, getProduct, productTitle, categoryName, productCategories } from "@/content/products";
+import SpecAccordion from "@/components/SpecAccordion";
+import { products, getProduct, productTitle, categoryName, productCategories, specGroups } from "@/content/products";
 import { href } from "@/lib/paths";
 
 export const dynamicParams = false;
@@ -54,25 +55,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               <AppLink href={href("/contact", { product: p.slug })} className="btn btn-primary">Enquire Now</AppLink>
               <AppLink href={href("/book")} className="btn btn-secondary">Book a Listening Session</AppLink>
             </div>
+            <a href="#specifications" className="link-cx mt-8 inline-block">View specifications</a>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-charcoal section-y !py-20" aria-labelledby="specs-title">
-        <div className="container-cx grid gap-10 lg:grid-cols-12">
-          <h2 id="specs-title" className="t-h1 lg:col-span-4">Specifications</h2>
-          <div className="lg:col-span-8">
-            <table className="w-full text-left">
-              <caption className="sr-only">Technical specifications for {productTitle(p)}</caption>
-              <tbody>
-                {p.specs.map((s) => (
-                  <tr key={s.label} className="border-b border-charcoal">
-                    <th scope="row" className="w-1/2 py-4 pr-6 align-top font-normal text-silver">{s.label}</th>
-                    <td className="py-4 text-sm">{s.value ?? <span className="text-silver">To be confirmed</span>}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      <section id="specifications" className="border-t border-charcoal section-y !py-24" aria-labelledby="specs-title">
+        <div className="container-cx grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32" data-reveal>
+              <p className="eyebrow-cx"><span aria-hidden className="signal-mark" />Specifications</p>
+              <h2 id="specs-title" className="t-h1 mt-5">EVERY FIGURE,<br />VERIFIED.</h2>
+              <p className="t-body mt-6 text-silver">Acoustic, electrical and physical details, grouped so they are quick to read and easy to compare.</p>
+              <p className="t-caption mt-6 max-w-sm border-l border-charcoal pl-4 text-silver">Figures are added only once confirmed with the manufacturer. Until then, each value reads &ldquo;To be confirmed&rdquo;.</p>
+            </div>
+          </div>
+          <div className="lg:col-span-7" data-reveal>
+            <SpecAccordion groups={specGroups(p)} caption={`Specifications for ${productTitle(p)}`} />
           </div>
         </div>
       </section>

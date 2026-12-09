@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
 import RevealObserver from "@/components/RevealObserver";
+import IntroLoader, { INTRO_SCRIPT } from "@/components/IntroLoader";
 import { site, whatsappHref } from "@/content/site";
 import { IconChat } from "@/components/Icons";
 import { IS_PREVIEW } from "@/lib/paths";
@@ -29,7 +30,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const wa = site.contact.whatsapp;
   return (
     <html lang="en" className={`${montserrat.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+      </head>
       <body className="min-h-screen antialiased">
+        <IntroLoader />
         <SkipLink />
         <Header />
         <main id="main" className="page-enter">{children}</main>

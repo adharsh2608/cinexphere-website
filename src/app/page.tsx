@@ -7,6 +7,7 @@ import ProcessTimeline from "@/components/ProcessTimeline";
 import CTASection from "@/components/CTASection";
 import SectionHeading from "@/components/SectionHeading";
 import PlaceholderNote from "@/components/PlaceholderNote";
+import ScrollProgress from "@/components/ScrollProgress";
 import { IconArrow, IconBond, IconDoc, IconListen, IconSeal, IconSupport, IconTools, IconWave } from "@/components/Icons";
 import { services } from "@/content/services";
 import { products, productCategories } from "@/content/products";
@@ -24,39 +25,59 @@ const strengths = [
   { Icon: IconBond, title: "Long-term customer relationships", text: "We follow up after installation and stay with you as your system grows." },
 ];
 
+const chapters = [
+  { id: "top", label: "Welcome" },
+  { id: "about", label: "About" },
+  { id: "services", label: "Services" },
+  { id: "products", label: "Products" },
+  { id: "why", label: "Why us" },
+  { id: "projects", label: "Projects" },
+  { id: "process", label: "Process" },
+  { id: "stories", label: "Client stories" },
+];
+
 export default function Home() {
   const featured = products.filter((p) => p.featured).slice(0, 4);
   return (
     <>
       {/* A/B. Hero */}
-      <section className="relative flex min-h-[100svh] items-end overflow-hidden bg-cinema" aria-labelledby="hero-title">
+      <section id="top" className="relative flex min-h-[100svh] items-end overflow-hidden bg-cinema" aria-labelledby="hero-title">
         <div className="hero-media absolute inset-0">
           <Img name="hero" priority sizes="100vw" alt="A dark listening room with a wooden slatted wall, two walnut floor-standing speakers, a turntable and an amplifier with warm-lit meters" className="h-full w-full object-cover object-[18%_50%] md:object-[72%_50%]" />
         </div>
+        <div aria-hidden className="hero-scrim absolute inset-0" />
+        <div aria-hidden className="hero-word">CINEXPHERE</div>
+        <div aria-hidden className="hero-topline container-cx absolute inset-x-0 top-[calc(var(--header-h)+20px)] hidden justify-between md:flex">
+          <span>Premium audio &amp; home theatre</span><span>Stereo / Theatre / Installation</span>
+        </div>
         <div className="container-cx relative pb-[12vh] pt-40">
-          <div className="hero-in max-w-[640px]">
-            <p className="t-label text-silver">Premium audio &amp; home theatre</p>
+          <div className="hero-in max-w-[680px]">
+            <p className="eyebrow-cx"><span aria-hidden className="signal-mark" />Designed for sound. Built for listening.</p>
             <h1 id="hero-title" className="t-display mt-6">EXPERIENCE SOUND WITHOUT COMPROMISE.</h1>
             <p className="t-body mt-6 max-w-[520px] text-white">Discover exceptional audio experiences, thoughtfully designed around your space, preferences and lifestyle.</p>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <ul className="hero-labels mt-8" aria-label="What we do">
+              <li>Stereo systems</li><li>Home theatres</li><li>Installation &amp; calibration</li>
+            </ul>
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
               <AppLink href={href("/services")} className="btn btn-primary">Explore Our Services</AppLink>
-              <AppLink href={href("/book")} className="btn btn-secondary">Book a Listening Session</AppLink>
+              <AppLink href={href("/book")} className="link-cx inline-flex items-center gap-2">Book a Listening Session <IconArrow /></AppLink>
             </div>
           </div>
         </div>
         <div aria-hidden className="absolute bottom-8 right-[clamp(20px,5vw,64px)] hidden items-center gap-4 md:flex">
-          <span className="t-label text-silver">Scroll</span><span className="block h-px w-16 bg-silver" />
+          <span className="t-label text-silver">Scroll</span><span className="scroll-cue block h-px w-16 bg-silver" />
         </div>
       </section>
+      <ScrollProgress items={chapters} />
 
       {/* C. Brand introduction */}
-      <section className="section-y" aria-labelledby="intro-title">
+      <section id="about" className="section-y" aria-labelledby="intro-title">
         <div className="container-cx grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="zoom-wrap relative aspect-[4/5] lg:col-span-6 lg:aspect-[4/5]" data-reveal="fade">
             <Img name="intro" alt="A lounge chair facing a pair of floor-standing speakers in a listening room" sizes="(min-width:1024px) 50vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <SectionHeading id="intro-title" label="About Cinexphere" title="BUILT AROUND THE WAY YOU LISTEN." />
+            <SectionHeading id="intro-title" label="About Cinexphere" index={1} title="BUILT AROUND THE WAY YOU LISTEN." />
             <div className="t-body mt-8 space-y-5 text-silver" data-reveal>
               <p>Cinexphere is a premium audio and home theatre solutions provider. We design, supply, install and support two-channel stereo and home theatre systems, each one matched to its room and to the person listening in it.</p>
               <p>We begin by listening: to the music and films you love, to how you use the space, and to your budget. Then we recommend genuine products, explain why they suit you, and install them with care.</p>
@@ -71,10 +92,10 @@ export default function Home() {
       </section>
 
       {/* D. Services */}
-      <section className="section-y border-t border-charcoal" aria-labelledby="services-title">
+      <section id="services" className="section-y border-t border-charcoal" aria-labelledby="services-title">
         <div className="container-cx">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading id="services-title" label="Our services" title="EVERYTHING YOUR SYSTEM NEEDS." intro="From the first conversation to years of support, one team takes care of your system." />
+            <SectionHeading id="services-title" label="Our services" index={2} title="EVERYTHING YOUR SYSTEM NEEDS." intro="From the first conversation to years of support, one team takes care of your system." />
             <AppLink href={href("/services")} className="btn btn-secondary self-start lg:self-auto">All services</AppLink>
           </div>
           <div className="mt-16 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-12">
@@ -88,10 +109,10 @@ export default function Home() {
       </section>
 
       {/* E. Featured products */}
-      <section className="section-y border-t border-charcoal" aria-labelledby="products-title">
+      <section id="products" className="section-y border-t border-charcoal" aria-labelledby="products-title">
         <div className="container-cx">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading id="products-title" label="Products" title="EQUIPMENT CHOSEN FOR YOUR ROOM." intro="Genuine, authorised audio and AV products, from speakers and subwoofers to amplifiers, receivers and the accessories that complete a system." />
+            <SectionHeading id="products-title" label="Products" index={3} title="EQUIPMENT CHOSEN FOR YOUR ROOM." intro="Genuine, authorised audio and AV products, from speakers and subwoofers to amplifiers, receivers and the accessories that complete a system." />
             <AppLink href={href("/products")} className="btn btn-secondary self-start lg:self-auto">View all products</AppLink>
           </div>
           <PlaceholderNote className="mt-10">Product listings are placeholders. Manufacturers, models, specifications and prices will appear here once Cinexphere has supplied and verified them.</PlaceholderNote>
@@ -114,11 +135,11 @@ export default function Home() {
       </section>
 
       {/* F. Why choose Cinexphere */}
-      <section className="section-y border-t border-charcoal" aria-labelledby="why-title">
+      <section id="why" className="section-y border-t border-charcoal" aria-labelledby="why-title">
         <div className="container-cx grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
-              <SectionHeading id="why-title" label="Why Cinexphere" title="WHY CHOOSE CINEXPHERE?" intro="We speak and act like a trusted audio expert: knowledgeable, calm and honest, never pushy." />
+              <SectionHeading id="why-title" label="Why Cinexphere" index={4} title="WHY CHOOSE CINEXPHERE?" intro="We speak and act like a trusted audio expert: knowledgeable, calm and honest, never pushy." />
               <div className="zoom-wrap relative mt-12 aspect-[4/5]" data-reveal="fade">
                 <Img name="detail" alt="Close view of a walnut floor-standing speaker's tweeter and drive units" sizes="(min-width:1024px) 40vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
               </div>
@@ -137,10 +158,10 @@ export default function Home() {
       </section>
 
       {/* G. Projects */}
-      <section className="section-y border-t border-charcoal" aria-labelledby="projects-title">
+      <section id="projects" className="section-y border-t border-charcoal" aria-labelledby="projects-title">
         <div className="container-cx">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <SectionHeading id="projects-title" label="Projects" title="INSTALLATIONS, ROOM BY ROOM." intro="Residential audio, dedicated home theatres and stereo listening rooms, each designed around the people who use them." />
+            <SectionHeading id="projects-title" label="Projects" index={5} title="INSTALLATIONS, ROOM BY ROOM." intro="Residential audio, dedicated home theatres and stereo listening rooms, each designed around the people who use them." />
             <AppLink href={href("/projects")} className="btn btn-secondary self-start lg:self-auto">View the portfolio</AppLink>
           </div>
           <PlaceholderNote className="mt-10">Our portfolio of completed installations is being prepared. The entries below are sample layouts with illustrative renders, not completed client projects.</PlaceholderNote>
@@ -151,18 +172,18 @@ export default function Home() {
       </section>
 
       {/* H. Process */}
-      <section className="section-y border-t border-charcoal" aria-labelledby="process-title">
+      <section id="process" className="section-y border-t border-charcoal" aria-labelledby="process-title">
         <div className="container-cx">
-          <SectionHeading id="process-title" label="Our process" title="FOUR STAGES. ONE TEAM." intro="A simple, transparent journey from first conversation to long-term care." />
+          <SectionHeading id="process-title" label="Our process" index={6} title="FOUR STAGES. ONE TEAM." intro="A simple, transparent journey from first conversation to long-term care." />
           <div className="mt-16"><ProcessTimeline /></div>
         </div>
       </section>
 
       {/* I. Testimonials */}
-      <section className="section-y bg-charcoal" aria-labelledby="voices-title">
+      <section id="stories" className="section-y bg-charcoal" aria-labelledby="voices-title">
         <div className="container-cx grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="t-label text-white" data-reveal>Client stories</p>
+            <p className="eyebrow-cx text-white" data-reveal><span className="index">07 /</span> Client stories</p>
             <h2 id="voices-title" className="t-display mt-5" data-reveal>IN OUR CLIENTS&apos; WORDS.</h2>
           </div>
           <div className="lg:col-span-6 lg:col-start-7" data-reveal>

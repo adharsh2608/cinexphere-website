@@ -27,7 +27,7 @@
   --color-ivory: var(--color-ivory);
   --font-heading: var(--font-heading);
   --font-sans: var(--font-body);
-  --ease-cx: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-cx: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -171,11 +171,78 @@ body {
     background: var(--color-charcoal); color: var(--color-white);
     font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; border-radius: 2px;
   }
+
+  /* Chapter eyebrow: "03 / Services" */
+  .eyebrow-cx {
+    display: inline-flex; align-items: center; gap: 0.6em;
+    font-family: var(--font-body); font-weight: 500; font-size: 0.75rem;
+    letter-spacing: 0.16em; text-transform: uppercase; line-height: 1.4;
+    color: var(--color-silver);
+  }
+  .eyebrow-cx .index { color: var(--color-white); font-variant-numeric: tabular-nums; }
+  .signal-mark { position: relative; width: 6px; height: 6px; margin-inline: 5px 4px; border-radius: 9999px; background: var(--color-white); flex: none; }
+  .signal-mark::after { content: ""; position: absolute; inset: -5px; border-radius: inherit; border: 1px solid var(--color-white); opacity: 0; animation: cx-signal 2.4s var(--ease-cx) infinite; }
+
+  /* Hero */
+  .hero-scrim { background: linear-gradient(180deg, rgb(14 14 16 / .55) 0%, rgb(14 14 16 / 0) 28%), linear-gradient(0deg, rgb(14 14 16 / .85) 0%, rgb(14 14 16 / 0) 55%); pointer-events: none; }
+  .hero-word {
+    position: absolute; left: 50%; top: calc(var(--header-h) + clamp(40px, 7vh, 72px)); translate: -50% 0;
+    font-family: var(--font-heading); font-weight: 500; letter-spacing: -0.02em; line-height: 1;
+    font-size: clamp(64px, 14vw, 240px); white-space: nowrap; pointer-events: none; user-select: none;
+    color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / .12);
+    animation: cx-word 2.4s var(--ease-cx) .2s both;
+  }
+  .hero-topline { font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-silver); }
+  .hero-topline span + span { text-align: right; }
+  .hero-labels { display: flex; flex-wrap: wrap; gap: 8px; }
+  .hero-labels li { border: 1px solid rgb(179 181 184 / .45); padding: 6px 12px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-white); backdrop-filter: blur(6px); background: rgb(14 14 16 / .35); }
+  .scroll-cue { transform-origin: left; animation: cx-cue 2.6s var(--ease-cx) infinite; }
+
+  /* Chapter navigation (home) */
+  .scroll-progress { position: fixed; right: clamp(16px, 2.2vw, 32px); top: 50%; translate: 0 -50%; z-index: 20; display: none; }
+  @media (min-width: 1280px) { .scroll-progress { display: block; } }
+  .scroll-progress ol { display: grid; gap: 14px; justify-items: end; }
+  .scroll-progress a { display: flex; align-items: center; gap: 12px; padding: 4px 0; }
+  .scroll-progress a { min-height: 24px; }
+  .scroll-progress .sp-tick { display: block; height: 1px; width: 14px; background: var(--color-silver); opacity: .6; transition: width .5s var(--ease-cx), opacity .5s var(--ease-cx), background-color .5s var(--ease-cx); }
+  .scroll-progress .sp-label { font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-silver); opacity: 0; translate: 6px 0; transition: opacity .4s var(--ease-cx), translate .4s var(--ease-cx); white-space: nowrap; background: rgb(14 14 16 / .7); padding: 2px 6px; }
+  .scroll-progress a:hover .sp-label, .scroll-progress a:focus-visible .sp-label { opacity: 1; translate: 0 0; }
+  .scroll-progress a.is-active .sp-label { color: var(--color-white); }
+  .scroll-progress a.is-active .sp-tick { width: 36px; opacity: 1; background: var(--color-white); }
+
+  /* Specification panels */
+  .spec-summary::-webkit-details-marker { display: none; }
+  .spec-summary:focus-visible { outline: 1px solid var(--color-white); outline-offset: 4px; }
+  .spec-toggle::before, .spec-toggle::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--color-white); transition: transform .5s var(--ease-cx); }
+  .spec-toggle::after { transform: rotate(90deg); }
+  .spec-group[open] .spec-toggle::after { transform: rotate(0deg); }
+  .spec-summary .t-h3 { transition: color .3s var(--ease-cx); }
+  .spec-group:not([open]) .spec-summary:hover .t-h3 { color: var(--color-silver); }
+  .spec-group { interpolate-size: allow-keywords; }
+  .spec-group::details-content { block-size: 0; overflow: hidden; transition: block-size .6s var(--ease-cx), content-visibility .6s allow-discrete; }
+  .spec-group[open]::details-content { block-size: auto; }
+
+  /* First-visit intro */
+  .intro-cx { display: none; }
+  html[data-intro] .intro-cx {
+    display: block; position: fixed; inset: 0; z-index: 1000; background: var(--color-black);
+    transition: opacity .8s var(--ease-cx), visibility 0s linear .8s;
+    animation: cx-intro-failsafe .6s ease 3s forwards;
+  }
+  .intro-ui { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 22px; animation: cx-fade-up .7s var(--ease-cx) both; }
+  .intro-line { position: relative; display: block; width: min(160px, 40vw); height: 1px; overflow: hidden; background: rgb(255 255 255 / .16); }
+  .intro-line::after { content: ""; position: absolute; inset: 0; background: var(--color-white); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; transition: transform .45s var(--ease-cx); }
+  html[data-intro="out"] .intro-cx { opacity: 0; visibility: hidden; pointer-events: none; }
+  html[data-intro="out"] .intro-ui { transform: translateY(-8px); opacity: 0; transition: opacity .4s var(--ease-cx), transform .6s var(--ease-cx); }
 }
 
 /* ---------- Motion: subtle, once, and off for reduced motion ---------- */
 @keyframes cx-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes cx-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cx-signal { 0% { opacity: .6; transform: scale(.6); } 70%, 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes cx-word { from { opacity: 0; letter-spacing: .08em; } to { opacity: 1; letter-spacing: -0.02em; } }
+@keyframes cx-cue { 0% { transform: scaleX(0); } 50% { transform: scaleX(1); transform-origin: left; } 50.1% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+@keyframes cx-intro-failsafe { to { opacity: 0; visibility: hidden; } }
 @keyframes cx-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
 .page-enter { animation: cx-fade 0.6s var(--ease-cx) both; }
 .hero-media img { animation: cx-settle 2.6s var(--ease-cx) both; }

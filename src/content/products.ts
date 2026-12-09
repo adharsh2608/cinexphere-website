@@ -18,7 +18,8 @@ export const productCategories: ProductCategory[] = [
   { slug: "audio-accessories", name: "Audio accessories", singular: "Audio accessory", description: "Cables, stands and isolation that complete a system." },
 ];
 
-export type Spec = { label: string; value: string | null };
+/** `group` sorts the specification into a numbered panel on the product page. */
+export type Spec = { label: string; value: string | null; group: string };
 export type Product = {
   slug: string;
   category: string;
@@ -34,44 +35,56 @@ export type Product = {
   featured?: boolean;
 };
 
-const tbc = (labels: string[]): Spec[] => labels.map((label) => ({ label, value: null }));
+/** Specification labels by group, every value "to be confirmed" until Cinexphere supplies verified figures. */
+const tbc = (groups: Record<string, string[]>): Spec[] =>
+  Object.entries(groups).flatMap(([group, labels]) => labels.map((label) => ({ label, value: null, group })));
 
 export const products: Product[] = [
   { slug: "floor-standing-speaker", category: "floor-standing-speakers", placeholder: true, manufacturer: null, model: null, featured: true,
     summary: "Placeholder for a floor-standing speaker. Manufacturer, model and details will be added once supplied.",
     image: "prod-floorstanding", alt: "Illustrative render of a walnut floor-standing speaker",
-    specs: tbc(["Type", "Drive units", "Frequency response", "Sensitivity", "Nominal impedance", "Dimensions"]), price: null },
+    specs: tbc({ Acoustics: ["Type", "Drive units", "Frequency response"], Electrical: ["Sensitivity", "Nominal impedance"], Build: ["Dimensions", "Finish"] }), price: null },
   { slug: "bookshelf-speaker", category: "bookshelf-speakers", placeholder: true, manufacturer: null, model: null, featured: true,
     summary: "Placeholder for a bookshelf speaker. Manufacturer, model and details will be added once supplied.",
     image: "prod-bookshelf", alt: "Illustrative render of a compact walnut bookshelf speaker on a stand",
-    specs: tbc(["Type", "Drive units", "Frequency response", "Sensitivity", "Nominal impedance", "Dimensions"]), price: null },
+    specs: tbc({ Acoustics: ["Type", "Drive units", "Frequency response"], Electrical: ["Sensitivity", "Nominal impedance"], Build: ["Dimensions", "Finish"] }), price: null },
   { slug: "subwoofer", category: "subwoofers", placeholder: true, manufacturer: null, model: null,
     summary: "Placeholder for a subwoofer. Manufacturer, model and details will be added once supplied.",
     image: "prod-subwoofer", alt: "Illustrative render of a gloss black cube subwoofer",
-    specs: tbc(["Drive unit", "Amplifier power", "Frequency response", "Connections", "Dimensions"]), price: null },
+    specs: tbc({ Acoustics: ["Drive unit", "Frequency response"], Power: ["Amplifier power"], "Connections and build": ["Connections", "Dimensions"] }), price: null },
   { slug: "integrated-amplifier", category: "amplifiers", placeholder: true, manufacturer: null, model: null, featured: true,
     summary: "Placeholder for an integrated amplifier. Manufacturer, model and details will be added once supplied.",
     image: "prod-amplifier", alt: "Illustrative render of an integrated amplifier with two lit level meters",
-    specs: tbc(["Power output", "Inputs", "Outputs", "Frequency response", "Dimensions"]), price: null },
+    specs: tbc({ Power: ["Power output", "Frequency response"], Connectivity: ["Inputs", "Outputs"], Build: ["Dimensions"] }), price: null },
   { slug: "av-receiver", category: "av-receivers", placeholder: true, manufacturer: null, model: null, featured: true,
     summary: "Placeholder for an AV receiver. Manufacturer, model and details will be added once supplied.",
     image: "prod-receiver", alt: "Illustrative render of a black AV receiver with a front display",
-    specs: tbc(["Channels", "Power output", "Supported formats", "HDMI inputs and outputs", "Dimensions"]), price: null },
+    specs: tbc({ "Channels and power": ["Channels", "Power output"], "Formats and connectivity": ["Supported formats", "HDMI inputs and outputs"], Build: ["Dimensions"] }), price: null },
   { slug: "stereo-system", category: "stereo-systems", placeholder: true, manufacturer: null, model: null,
     summary: "Placeholder for a matched stereo system. Components and details will be added once supplied.",
     image: "prod-stereo-system", alt: "Illustrative render of a pair of bookshelf speakers on stands with an amplifier",
-    specs: tbc(["Speakers", "Amplification", "Sources", "Suggested room size"]), price: null },
+    specs: tbc({ System: ["Speakers", "Amplification", "Sources"], Room: ["Suggested room size"] }), price: null },
   { slug: "home-theatre-system", category: "home-theatre-systems", placeholder: true, manufacturer: null, model: null,
     summary: "Placeholder for a home theatre speaker system. Components and details will be added once supplied.",
     image: "prod-theatre-system", alt: "Illustrative render of floor-standing speakers, a centre speaker and a subwoofer",
-    specs: tbc(["Configuration", "Front speakers", "Centre speaker", "Subwoofer", "Suggested room size"]), price: null },
+    specs: tbc({ System: ["Configuration", "Front speakers", "Centre speaker", "Subwoofer"], Room: ["Suggested room size"] }), price: null },
   { slug: "audio-accessories", category: "audio-accessories", placeholder: true, manufacturer: null, model: null,
     summary: "Placeholder for audio accessories. Product names and details will be added once supplied.",
     image: "prod-accessories", alt: "Illustrative render of a speaker cable with plugs and three metal isolation cones",
-    specs: tbc(["Type", "Compatibility", "Length or size", "Finish"]), price: null },
+    specs: tbc({ Product: ["Type", "Compatibility"], Build: ["Length or size", "Finish"] }), price: null },
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 export const categoryName = (slug: string) => productCategories.find((c) => c.slug === slug)?.name ?? slug;
 export const productTitle = (p: Product) =>
   p.manufacturer && p.model ? `${p.manufacturer} ${p.model}` : productCategories.find((c) => c.slug === p.category)?.singular ?? p.slug;
+
+/** Specifications grouped in the order they appear. */
+export function specGroups(p: Product): { name: string; specs: Spec[] }[] {
+  const out: { name: string; specs: Spec[] }[] = [];
+  for (const sp of p.specs) {
+    const g = out.find((x) => x.name === sp.group);
+    if (g) g.specs.push(sp); else out.push({ name: sp.group, specs: [sp] });
+  }
+  return out;
+}
