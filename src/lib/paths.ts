@@ -9,6 +9,9 @@
  */
 export const IS_PREVIEW = process.env.NEXT_PUBLIC_CX_PREVIEW === "1";
 
+/** Sub-path the site is served from (e.g. "/cinexphere-website" on GitHub Pages). next/link adds it to links itself. */
+export const BASE_PATH = IS_PREVIEW ? "" : (process.env.NEXT_PUBLIC_BASE_PATH || "").replace(/\/+$/, "");
+
 export function href(path: string, query?: Record<string, string>): string {
   const [p, hash] = path.split("#");
   const clean = p.replace(/^\/+|\/+$/g, "");
@@ -20,7 +23,7 @@ export function href(path: string, query?: Record<string, string>): string {
 
 export function asset(path: string): string {
   const clean = path.replace(/^\/+/, "");
-  return IS_PREVIEW ? clean : `/${clean}`;
+  return IS_PREVIEW ? clean : `${BASE_PATH}/${clean}`;
 }
 
 /** Normalised pathname ("/services/home-theatre-systems") for active-link checks. */

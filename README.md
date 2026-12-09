@@ -58,3 +58,14 @@ the form says plainly that nothing was sent (and offers email if an address is c
 ## Renders
 `scripts/renders/` holds the three.js scene used to create the imagery
 (`node scripts/renders/shoot.mjs` with a local static server; see the file).
+
+## Hosting on GitHub Pages
+
+`.github/workflows/deploy-pages.yml` builds the static site and publishes it to GitHub Pages on every push to `main`.
+
+1. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions** (one time only).
+2. Push to `main`, or run the workflow by hand from the **Actions** tab.
+3. The site appears at `https://<user>.github.io/<repo>/`. The workflow sets `NEXT_PUBLIC_BASE_PATH` and `NEXT_PUBLIC_SITE_URL` itself, so the sub-path works without changes. With a custom domain, the sub-path is dropped automatically.
+4. To make the forms deliver, add a repository variable `NEXT_PUBLIC_FORM_ENDPOINT` (Settings → Secrets and variables → Actions → Variables) and re-run the workflow.
+
+GitHub Pages on a private repository needs a paid GitHub plan. On the free plan, the repository must be public.

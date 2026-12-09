@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: { default: "Cinexphere | Premium Audio & Home Theatre Solutions", template: "%s | Cinexphere" },
   description: site.description,
   applicationName: "Cinexphere",
-  openGraph: { type: "website", siteName: "Cinexphere", title: "Cinexphere | Premium Audio & Home Theatre Solutions", description: site.description, images: [{ url: "/images/hero-1600.webp", width: 1600, height: 900, alt: "A dark listening room with walnut floor-standing speakers" }] },
+  openGraph: { type: "website", siteName: "Cinexphere", title: "Cinexphere | Premium Audio & Home Theatre Solutions", description: site.description, images: [{ url: `${site.url}/images/hero-1600.webp`, width: 1600, height: 900, alt: "A dark listening room with walnut floor-standing speakers" }] },
   twitter: { card: "summary_large_image" },
   robots: IS_PREVIEW ? { index: false, follow: false } : { index: true, follow: true },
   ...(IS_PREVIEW ? { other: { "claude:search": "Website preview for Cinexphere, a premium audio and home theatre company. Browse a dark, cinematic multi-page site with services, products, projects, contact and listening-session booking pages. Resembles a luxury hi-fi brand website." } } : {}),
