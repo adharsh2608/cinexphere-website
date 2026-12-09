@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "images": "python3 scripts/images.py",
+    "build:preview": "CX_PREVIEW=1 NEXT_PUBLIC_CX_PREVIEW=1 next build && node scripts/make-preview.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
