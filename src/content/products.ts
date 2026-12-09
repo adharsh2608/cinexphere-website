@@ -32,6 +32,10 @@ export type Product = {
   specs: Spec[];
   /** Only set when verified and supplied by Cinexphere. */
   price: string | null;
+  /** True when `image` is a real product photograph supplied by Cinexphere (not a render). */
+  photo?: boolean;
+  /** Extra product photographs, shown as thumbnails on the product page. */
+  gallery?: { image: string; alt: string }[];
   featured?: boolean;
 };
 
@@ -45,8 +49,14 @@ export const products: Product[] = [
     image: "prod-floorstanding", alt: "Illustrative render of a walnut floor-standing speaker",
     specs: tbc({ Acoustics: ["Type", "Drive units", "Frequency response"], Electrical: ["Sensitivity", "Nominal impedance"], Build: ["Dimensions", "Finish"] }), price: null },
   { slug: "bookshelf-speaker", category: "bookshelf-speakers", placeholder: true, manufacturer: null, model: null, featured: true,
-    summary: "Placeholder for a bookshelf speaker. Manufacturer, model and details will be added once supplied.",
-    image: "prod-bookshelf", alt: "Illustrative render of a compact walnut bookshelf speaker on a stand",
+    summary: "A compact bookshelf speaker in a warm wood-finish cabinet, shown in Cinexphere's own photographs. Manufacturer, model and specifications will be added once confirmed.",
+    image: "prod-bookshelf", alt: "A pair of wood-finish bookshelf speakers, front view, showing the two drive units",
+    photo: true,
+    gallery: [
+      { image: "prod-bookshelf-angle", alt: "The pair of bookshelf speakers from a three-quarter angle, showing the cabinet depth" },
+      { image: "prod-bookshelf-single", alt: "A single wood-finish bookshelf speaker, close three-quarter view" },
+      { image: "prod-bookshelf-cabinet", alt: "The pair of speakers from behind, showing the plain wood cabinets" },
+    ],
     specs: tbc({ Acoustics: ["Type", "Drive units", "Frequency response"], Electrical: ["Sensitivity", "Nominal impedance"], Build: ["Dimensions", "Finish"] }), price: null },
   { slug: "subwoofer", category: "subwoofers", placeholder: true, manufacturer: null, model: null,
     summary: "Placeholder for a subwoofer. Manufacturer, model and details will be added once supplied.",

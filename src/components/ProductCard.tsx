@@ -9,7 +9,7 @@ export default function ProductCard({ p, headingLevel = 3 }: { p: Product; headi
   return (
     <article className="group flex h-full flex-col border border-charcoal bg-cinema transition-colors duration-500 hover:border-silver" data-reveal>
       <AppLink href={href(`/products/${p.slug}`)} className="zoom-wrap relative block aspect-[4/3] bg-cinema" tabIndex={-1} aria-hidden>
-        <Img name={p.image} alt="" sizes="(min-width:1280px) 25vw, (min-width:768px) 50vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+        <Img name={p.image} alt="" sizes="(min-width:1280px) 25vw, (min-width:768px) 50vw, 100vw" className={`absolute inset-0 h-full w-full object-cover ${p.photo ? "object-[50%_40%]" : ""}`} />
         {p.placeholder && <span className="badge absolute left-4 top-4">Placeholder</span>}
       </AppLink>
       <div className="flex flex-1 flex-col p-6">

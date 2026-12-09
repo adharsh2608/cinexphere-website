@@ -6,6 +6,7 @@ import ProductCard from "@/components/ProductCard";
 import PlaceholderNote from "@/components/PlaceholderNote";
 import CTASection from "@/components/CTASection";
 import SpecAccordion from "@/components/SpecAccordion";
+import ProductGallery from "@/components/ProductGallery";
 import { products, getProduct, productTitle, categoryName, productCategories, specGroups } from "@/content/products";
 import { href } from "@/lib/paths";
 
@@ -36,10 +37,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </nav>
         <div className="container-cx grid gap-12 py-12 lg:grid-cols-12 lg:gap-16 lg:py-16">
           <div className="lg:col-span-7">
-            <div className="zoom-wrap relative aspect-[4/3] border border-charcoal page-enter">
-              <Img name={p.image} alt={p.alt} priority sizes="(min-width:1024px) 58vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
-              {p.placeholder && <span className="badge absolute left-4 top-4">Illustrative render</span>}
-            </div>
+            {p.photo ? (
+              <ProductGallery shots={[{ image: p.image, alt: p.alt }, ...(p.gallery ?? [])]} />
+            ) : (
+              <div className="zoom-wrap relative aspect-[4/3] border border-charcoal page-enter">
+                <Img name={p.image} alt={p.alt} priority sizes="(min-width:1024px) 58vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
+                {p.placeholder && <span className="badge absolute left-4 top-4">Illustrative render</span>}
+              </div>
+            )}
           </div>
           <div className="lg:col-span-5">
             <p className="t-label text-silver">{cat.name}</p>

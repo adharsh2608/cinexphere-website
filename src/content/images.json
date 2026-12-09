@@ -63,13 +63,32 @@
    1600
   ]
  },
- "prod-bookshelf": {
-  "w": 1600,
-  "h": 1200,
+ "prod-bookshelf-angle": {
+  "w": 549,
+  "h": 694,
   "widths": [
-   640,
-   1024,
-   1600
+   549
+  ]
+ },
+ "prod-bookshelf-cabinet": {
+  "w": 549,
+  "h": 695,
+  "widths": [
+   549
+  ]
+ },
+ "prod-bookshelf-single": {
+  "w": 561,
+  "h": 695,
+  "widths": [
+   561
+  ]
+ },
+ "prod-bookshelf": {
+  "w": 561,
+  "h": 694,
+  "widths": [
+   561
   ]
  },
  "prod-floorstanding": {
